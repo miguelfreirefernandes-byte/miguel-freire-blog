@@ -1,0 +1,241 @@
+<article style="font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6;">
+    
+    <header>
+        <h1 style="color: #ff6600; text-align: center; font-size: 2.5em;">Bem-vindo ao Garrafão Dominado!</h1>
+        <p style="text-align: center; font-style: italic; color: #555;">O seu novo ponto de encontro sobre tudo o que rola no mundo do basquete.</p>
+    </header>
+
+    <hr style="border: 0; border-top: 2px solid #ff6600; margin: 20px 0;">
+
+    <section>
+        <p>Se você respira basquete, acorda pensando na NBA, acompanha o NBB ou simplesmente não resiste ao som da bola quicando no asfalto, <strong>você está no lugar certo!</strong></p>
+        
+        <p>Este blog foi criado por um apaixonado pelo esporte para conectar todo mundo que ama a cultura do "basquetebol". Aqui, nós não jogamos na retranca: vamos direto ao que interessa.</p>
+    </section>
+
+    <section style="background-color: #f9f9f9; padding: 15px; border-left: 5px solid #ff6600; margin: 20px 0;">
+        <h3 style="margin-top: 0; color: #333;">O que você vai encontrar por aqui:</h3>
+        <ul style="list-style-type: square; padding-left: 20px;">
+            <li><strong>Análises de Jogos:</strong> Discussões sobre as principais partidas, táticas e jogadas que decidiram o placar.</li>
+            <li><strong>Dicas de Treino:</strong> Quer melhorar seu arremesso de três ou dominar o crossover? Temos dicas para evoluir seu jogo.</li>
+            <li><strong>Cultura Sneaker & Lifestyle:</strong> Os tênis mais icônicos, a história das lendas das quadras e a moda que saiu do garrafão para as ruas.</li>
+            <li><strong>Debates e Opiniões:</strong> Quem é o verdadeiro GOAT? Quem leva o MVP da temporada? O debate está aberto!</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>Fique à vontade para interagir, deixar seus comentários nos posts e compartilhar suas opiniões com a comunidade. Pegue a sua bola, amarre o tênis e venha com a gente nessa temporada!</p>
+        <p style="font-weight: bold; color: #ff6600; text-align: center; margin-top: 30px;">A hora do jogo começou. Bora pro play! 🏀</p>
+    </footer>
+
+</article>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Basquete | Notícias Globais</title>
+    <style>
+        :root {
+            --primary-color: #f57c00; /* Laranja Basquete */
+            --secondary-color: #1a237e; /* Azul Escuro */
+            --text-color: #333;
+            --bg-color: #f4f4f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Conteúdo Principal */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Cartão de Notícia */
+        .news-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-category {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3px 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .news-text {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* Interações (Botão de Curtir) */
+        .news-actions {
+            display: flex;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .like-btn {
+            background: none;
+            border: 2px solid #ccc;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .like-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* Estado quando o usuário curte */
+        .like-btn.liked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #222;
+            color: white;
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mundo Basquete</h1>
+        <p>As principais notícias do basquetebol internacional em um só lugar</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Notícia 1 -->
+        <article class="news-card">
+            <div class="news-content">
+                <span class="news-category">NBA</span>
+                <h2 class="news-title">Draft da NBA: Franquias buscam novos talentos globais</h2>
+                <p class="news-text">O recrutamento deste ano promete embaralhar as forças da liga. Olheiros apontam forte presença de jovens talentos europeus e sul-americanos prontos para causar impacto imediato nos EUA.</p>
+                <div class="news-actions">
+                    <button class="like-btn" onclick="toggleLike(this)">
+                        ❤️ Curtir (<span class="like-count">142</span>)
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Notícia 2 -->
+        <article class="news-card">
+            <div class="news-content">
+                <span class="news-category">EuroLeague</span>
+                <h2 class="news-title">Finais da EuroLeague quebram recordes de audiência</h2>
+                <p class="news-text">Com um jogo decidido na última posse de bola, o basquete europeu mostra sua força cultural e técnica. O confronto eletrizante atraiu milhões de espectadores ao redor do planeta.</p>
+                <div class="news-actions">
+                    <button class="like-btn" onclick="toggleLike(this)">
+                        ❤️ Curtir (<span class="like-count">98</span>)
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Notícia 3 -->
+        <article class="news-card">
+            <div class="news-content">
+                <span class="news-category">Basquete 3x3</span>
+                <h2 class="news-title">Circuito Mundial de 3x3 ganha novas etapas na Ásia</h2>
+                <p class="news-text">A modalidade urbana que conquistou as Olimpíadas continua crescendo. A federação internacional anunciou três novos países-sede para a próxima temporada, aumentando a premiação dos atletas.</p>
+                <div class="news-actions">
+                    <button class="like-btn" onclick="toggleLike(this)">
+                        ❤️ Curtir (<span class="like-count">64</span>)
+                    </button>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Mundo Basquete - Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Função que gerencia o clique no botão de curtir
+        function toggleLike(button) {
+            // Encontra o elemento de texto que guarda o número de curtidas dentro do botão clicado
+            const countElement = button.querySelector('.like-count');
+            let currentLikes = parseInt(countElement.innerText);
+
+            // Verifica se o botão já foi curtido (tem a classe 'liked')
+            if (button.classList.contains('liked')) {
+                // Se já tinha sido curtido, remove a curtida
+                button.classList.remove('liked');
+                countElement.innerText = currentLikes - 1;
+            </script> 
