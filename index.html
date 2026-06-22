@@ -288,3 +288,192 @@
 </body>
 </html>
           <iframe width="560" height="315" src="https://www.youtube.com/embed/qHh2qloI0S0?si=qYGvDgQDIOifXOx7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Basquete - Na Linha dos Três</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #e65c00;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        article {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .post-meta {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        .interactions {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        button {
+            background-color: #e65c00;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #cc5200;
+        }
+        .palpite-section, .comment-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+        input[type="number"], textarea, input[type="text"] {
+            width: 100%;
+            padding: 0.5rem;
+            margin: 0.5rem 0 1rem 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .comment-list, .palpite-list {
+            margin-top: 1rem;
+            list-style: none;
+            padding: 0;
+        }
+        .comment-item, .palpite-item {
+            background: #f9f9f9;
+            padding: 0.75rem;
+            border-left: 4px solid #e65c00;
+            margin-bottom: 0.5rem;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Blog Clássico do Basquete</h1>
+        <p>Sua dose diária de enterradas, táticas e palpites!</p>
+    </header>
+
+    <main>
+        <article>
+            <h2>As Finais Estão Chegando: Quem Domina o Garrafão?</h2>
+            <p class="post-meta">Postado por Leonardo em 22 de Junho de 2026</p>
+            <p>O campeonato está pegando fogo e o próximo jogo promete ser histórico. Com os alas-armadores apresentando um aproveitamento de mais de 40% na linha dos três pontos, a defesa da zona morta será o fator decisivo para a vitória.</p>
+            <p>A grande pergunta que fica para o jogo de hoje à noite é: o nosso time conseguirá manter o ritmo acelerado de transição e converter o alto volume de arremessos que costuma tentar?</p>
+            
+            <div class="interactions">
+                <button onclick="curtirPost()">❤️ Curtir</button>
+                <span id="contador-curtidas">0 curtidas</span>
+            </div>
+        </article>
+
+        <section class="palpite-section">
+            <h3>Bale seu Palpite! 🏀</h3>
+            <p>Quantas <strong>cestas totais</strong> (de 2 e de 3 pontos) você acha que o nosso time fará no jogo de hoje?</p>
+            <label for="nome-palpite">Seu Nome:</label>
+            <input type="text" id="nome-palpite" placeholder="Ex: Lucas">
+            
+            <label for="qtd-cestas">Número de Cestas:</label>
+            <input type="number" id="qtd-cestas" min="0" placeholder="Ex: 42">
+            
+            <button onclick="enviarPalpite()">Enviar Palpite</button>
+
+            <h4>Palpites da Galera:</h4>
+            <ul id="lista-palpites" class="palpite-list">
+                </ul>
+        </section>
+
+        <section class="comment-section">
+            <h3>Comentários</h3>
+            <label for="nome-comentario">Nome:</label>
+            <input type="text" id="nome-comentario" placeholder="Seu nome">
+            
+            <label for="texto-comentario">Comentário:</label>
+            <textarea id="texto-comentario" rows="4" placeholder="O que você achou da análise?"></textarea>
+            
+            <button onclick="adicionarComentario()">Comentar</button>
+
+            <ul id="lista-comentarios" class="comment-list">
+                </ul>
+        </section>
+    </main>
+
+    <script>
+        // Lógica de Curtidas
+        let curtidas = 0;
+        function curtirPost() {
+            curtidas++;
+            document.getElementById('contador-curtidas').innerText = curtidas + " curtidas";
+        }
+
+        // Lógica de Palpites
+        function enviarPalpite() {
+            const nome = document.getElementById('nome-palpite').value;
+            const cestas = document.getElementById('qtd-cestas').value;
+
+            if (nome === '' || cestas === '') {
+                alert('Por favor, preencha o seu nome e o palpite de cestas!');
+                return;
+            }
+
+            const lista = document.getElementById('lista-palpites');
+            const item = document.createElement('li');
+            item.className = 'palpite-item';
+            item.innerHTML = `<strong>${nome}</strong> acha que o time fará <strong>${cestas}</strong> cestas!`;
+            
+            lista.appendChild(item);
+
+            // Limpa os campos
+            document.getElementById('nome-palpite').value = '';
+            document.getElementById('qtd-cestas').value = '';
+        }
+
+        // Lógica de Comentários
+        function adicionarComentario() {
+            const nome = document.getElementById('nome-comentario').value;
+            const texto = document.getElementById('texto-comentario').value;
+
+            if (nome === '' || texto === '') {
+                alert('Por favor, preencha o seu nome e o comentário!');
+                return;
+            }
+
+            const lista = document.getElementById('lista-comentarios');
+            const item = document.createElement('li');
+            item.className = 'comment-item';
+            item.innerHTML = `<strong>${nome}:</strong> <p style="margin: 5px 0 0 0;">${texto}</p>`;
+            
+            lista.appendChild(item);
+
+            // Limpa os campos
+            document.getElementById('nome-comentario').value = '';
+            document.getElementById('texto-comentario').value = '';
+        }
+    </script>
+</body>
+</html>  
